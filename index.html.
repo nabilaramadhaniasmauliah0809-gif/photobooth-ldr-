@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📸 LDR Korean Photobooth | Gen Z Aesthetic 📸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --card-color: #ffffff;
+      --text-main: #1e272e;
+      --text-sub: #808e9b;
+      --accent-1: #ff6b81; /* Pinkish Red */
+      --accent-2: #2bcbba; /* Teal */
+      --accent-3: #5758bb; /* Indigo */
+      --ui-font: 'Poppins', sans-serif;
+      --genz-font: 'Space Grotesk', sans-serif;
+    }
+
+    body {
+      font-family: var(--ui-font);
+      background-color: var(--bg-color);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--text-main);
+    }
+
+    h1 {
+      font-family: var(--genz-font);
+      margin-bottom: 5px;
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: -1px;
+    }
+
+    p.subtitle {
+      margin-top: 0;
+      color: var(--text-sub);
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    /* CARD SETUP AREA */
+    .card-setup {
+      background: var(--card-color);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      margin-bottom: 25px;
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      border: 2px solid var(--text-main);
+    }
+
+    input#roomIdInput {
+      padding: 12px;
+      width: 85%;
+      border: 2px solid #dcdde1;
+      border-radius: 12px;
+      margin: 8px 0;
+      font-size: 14px;
+      text-align: center;
+      font-family: var(--ui-font);
+      font-weight: 600;
+    }
+
+    input#roomIdInput:focus {
+      border-color: var(--accent-1);
+      outline: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: 2px solid var(--text-main);
+      color: white;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      font-family: var(--genz-font);
+      transition: all 0.2s ease;
+      margin: 5px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    button:disabled {
+      background-color: #bdc3c7 !important;
+      border-color: #bdc3c7 !important;
+      cursor: not-allowed;
+    }
+
+    .btn-nyalakan { background-color: var(--accent-1); }
+    .btn-nyalakan:hover { background-color: #e84393; }
+    .btn-hubungkan { background-color: var(--accent-3); }
+    .btn-hubungkan:hover { background-color: #3d3e9a; }
+    .btn-capture { background-color: var(--accent-2); }
+    .btn-capture:hover { background-color: #20a397; }
+
+    /* CONTROLS AREA */
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .select-genz-wrapper {
+      position: relative;
+    }
+
+    select {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 2px solid var(--text-main);
+      background: white;
+      font-family: var(--genz-font);
+      font-weight: 700;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--accent-1);
+    }
+
+    #status-koneksi {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 15px;
+      font-family: var(--genz-font);
+    }
+
+    /* STUDIO AREA */
+    .studio-area {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .live-streams {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    video {
+      width: 320px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #1e1e1e;
+      transform: scaleX(-1); /* Mirror Effect */
+      border: 2px solid var(--text-main);
+    }
+
+    .stream-box {
+      position: relative;
+      border-radius: 16px;
+    }
+
+    .stream-label {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: var(--card-color);
+      color: var(--text-main);
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: 8px;
+      z-index: 5;
+      font-weight: bold;
+      border: 1px solid var(--text-main);
+    }
+
+    /* ========================================================
+       DESIGN FRAME & TEMPLATE (4-Strip Vertical) - GEN Z EDITION
+       ======================================================== */
+    .photobox-strip {
+      width: 200px;
+      padding: 20px 20px 40px 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: all 0.3s ease;
+      border: 2px solid #000;
+      box-sizing: border-box;
+    }
+
+    .frame-slot {
+      width: 100%;
+      height: 150px;
+      background-color: #000;
+      overflow: hidden;
+      border: 1px solid #000;
+    }
+
+    .frame-slot canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* FRAME TEMPLATE STYLES */
+    
+    /* 1. KOREAN SOFT PINK */
+    .template-pink { background-color: #ffdeeb; color: #ff6b81; }
+    
+    /* 2. MINIMALIST BLACK */
+    .template-black { background-color: #1e1e1e; color: #ffffff; border-color: #ffffff; }
+    .template-black .frame-slot { border-color: #ffffff; }
+
+    /* 3. AESTHETIC CLOUD */
+    .template-cloud { 
+      background-image: url('https://images.unsplash.com/photo-1517685352821-92cf88aee5a5?q=80&w=200&auto=format&fit=crop');
+      background-size: cover;
+      color: #3a86ff;
+    }
+
+    /* 4. Y2K STICKER MANIA */
+    .template-y2k { 
+      background-color: #d1d8e0;
+      background-image: url('https://www.transparenttextures.com/patterns/p4.png'); /* Pattern Noise */
+      position: relative;
+    }
+    .template-y2k::after {
+      content: '★ Y2K ★ 📸 PE@CE LUV ★';
+      position: absolute; bottom: 10px; left: 0; width: 100%; text-align: center;
+      font-size: 10px; font-family: var(--genz-font); font-weight: bold; color: #4b7bec;
+    }
+
+    /* 5. VINTAGE NEWSPAPER */
+    .template-newspaper { 
+      background-image: url('https://images.unsplash.com/photo-1581094326573-04b32115ff6f?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+      background-size: cover;
+      color: #000000;
+    }
+
+    /* 6. GEN-Z CHECKERBOARD (CATUR) */
+    .template-checker { 
+      background-color: #000000;
+      background-image: conic-gradient(#ffffff 90deg, #000000 90deg 180deg, #ffffff 180deg 270deg, #000000 270deg);
+      background-size: 20px 20px;
+      color: #ff6b81;
+    }
+    .template-checker .frame-slot { border-color: #ff6b81; }
+
+    /* ========================================================
+       FILTER AREA (AESTHETIC & KOREAN)
+       ======================================================== */
+    .filter-normal {}
+
+    /* 1. KOREAN SOFT GLOW (CUTE) */
+    .filter-korean { filter: brightness(115%) contrast(90%) saturate(110%) blur(0.5px); }
+
+    /* 2. VINTAGE FILM (RETRO) */
+    .filter-film { filter: sepia(30%) contrast(110%) brightness(95%) saturate(120%); }
+
+    /* 3. DRAMATIC B&W (CLASSIC) */
+    .filter-drama-bw { filter: grayscale(100%) contrast(140%) brightness(80%); }
+
+    /* 4. SOFT PASTEL (AESTHETIC) */
+    .filter-pastel { filter: brightness(110%) contrast(95%) saturate(80%); }
+
+    /* 5. CYBERPINK (Y2K / NIGHT) */
+    .filter-cyber { filter: hue-rotate(300deg) saturate(150%) contrast(110%); }
+
+    /* FOOTER STRIP */
+    .strip-footer {
+      text-align: center; font-size: 11px; font-weight: 700; margin-top: 5px; letter-spacing: 1px; font-family: var(--genz-font);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📸 LDR Korean Photobooth</h1>
+  <p class="subtitle">Aesthetic Gen Z Vertical Strip • No Watermark • Jarak Jauh ⚡️</p>
+
+  <div class="card-setup">
+    <button onclick="nyalakanKamera()" class="btn-nyalakan" style="width: 85%; font-size: 15px;">1. 👉 IZINKAN & NYALAKAN KAMERA</button>
+    
+    <div style="margin-top: 20px; border-top: 2px solid #f1f2f6; padding-top: 15px;">
+      <input type="text" id="roomIdInput" placeholder="ID Kamar Misal: nabilagif-sayang" />
+      <br>
+      <button onclick="gabungKamar()" class="btn-hubungkan">2. ⚡️ HUBUNGKAN SEKARANG</button>
+    </div>
+    <p id="status-koneksi">Status: Klik tombol nomor 1 dulu ya!</p>
+  </div>
+
+  <div class="controls">
+    <div class="select-genz-wrapper">
+      <select id="filterSelect" onchange="gantiFilter()">
+        <option value="filter-normal">✦ Filter: Original</option>
+        <option value="filter-korean">✦ Korean Soft Glow</option>
+        <option value="filter-film">✦ Vintage Film 35mm</option>
+        <option value="filter-pastel">✦ Soft Pastel Aesthetic</option>
+        <option value="filter-drama-bw">✦ Dramatic Black & White</option>
+        <option value="filter-cyber">✦ Cyber Pink Y2K</option>
+      </select>
+    </div>
+
+    <div class="select-genz-wrapper">
+      <select id="templateSelect" onchange="gantiTemplate()">
+        <option value="template-pink">🖼️ Frame: Soft Pink Korean</option>
+        <option value="template-black">🖼️ Frame: Minimalist Black</option>
+        <option value="template-cloud">🖼️ Frame: Aesthetic Sky Cloud</option>
+        <option value="template-y2k">🖼️ Frame: Y2K Sticker Mania</option>
+        <option value="template-newspaper">🖼️ Frame: Retro Newspaper</option>
+        <option value="template-checker">🖼️ Frame: Gen-Z Checker caturn</option>
+      </select>
+    </div>
+
+    <button id="btnCapture" onclick="mulaiSesiCetak()" class="btn-capture" disabled>📸 START CAPTURE (4 Foto)</button>
+  </div>
+
+  <div class="studio-area">
+    <div class="live-streams">
+      <div class="stream-box">
+        <video id="myCamera" autoplay playsinline muted></video>
+        <div class="stream-label">You</div>
+      </div>
+      <div class="stream-box">
+        <video id="partnerCamera" autoplay playsinline></video>
+        <div class="stream-label">Partner</div>
+      </div>
+    </div>
+
+    <div class="photobox-strip template-pink" id="stripCetak">
+      <div class="frame-slot"><canvas id="c1"></canvas></div>
+      <div class="frame-slot"><canvas id="c2"></canvas></div>
+      <div class="frame-slot"><canvas id="c3"></canvas></div>
+      <div class="frame-slot"><canvas id="c4"></canvas></div>
+      <div class="strip-footer">
+        ♥ TOGETHER APART 📸
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let myStream = null;
+    let peerInstance = null;
+    let urutan = 1;
+
+    async function nyalakanKamera() {
+      try {
+        myStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        const videoBox = document.getElementById('myCamera');
+        videoBox.srcObject = myStream;
+        document.getElementById('status-koneksi').innerText = "Kamera aktif! Tentukan ID Kamar kamu.";
+      } catch (err) {
+        document.getElementById('status-koneksi').innerText = "Kamera gagal aktif: " + err.message;
+      }
+    }
+
+    function gabungKamar() {
+      if (!myStream) { alert("Nyalakan kamera kamu dulu ya!"); return; }
+      const roomID = document.getElementById('roomIdInput').value.trim();
+      if (!roomID) { alert("Isi ID Kamar yang unik!"); return; }
+
+      document.getElementById('status-koneksi').innerText = "Menghubungkan sinyal LDR...";
+      peerInstance = new Peer(roomID);
+
+      peerInstance.on('open', (id) => {
+        document.getElementById('status-koneksi').innerText = "Kamar siap! Minta pasanganmu masuk ID: " + roomID;
+        setTimeout(() => {
+          let call = peerInstance.call(roomID + "-partner", myStream);
+          if (call) prosesAliranVideo(call);
+        }, 2000);
+      });
+
+      peerInstance.on('call', (panggilanMasuk) => {
+        panggilanMasuk.answer(myStream);
+        prosesAliranVideo(panggilanMasuk);
+      });
+
+      peerInstance.on('error', (err) => {
+        if (err.type === 'unavailable-id') {
+          peerInstance = new Peer(roomID + "-partner");
+          peerInstance.on('open', () => {
+            document.getElementById('status-koneksi').innerText = "Masuk kamar sebagai Partner. Menyambungkan...";
+            let call = peerInstance.call(roomID, myStream);
+            prosesAliranVideo(call);
+          });
+          peerInstance.on('call', (panggilanMasuk) => {
+            panggilanMasuk.answer(myStream);
+            prosesAliranVideo(panggilanMasuk);
+          });
+        }
+      });
+    }
+
+    function prosesAliranVideo(call) {
+      call.on('stream', (remoteStream) => {
+        const partnerVideo = document.getElementById('partnerCamera');
+        partnerVideo.srcObject = remoteStream;
+        document.getElementById('status-koneksi').innerText = "Terhubung LDR ❤️ Selamat berfoto!";
+        document.getElementById('btnCapture').disabled = false;
+      });
+    }
+
+    function gantiFilter() {
+      const filterStyle = document.getElementById('filterSelect').value;
+      document.getElementById('myCamera').className = filterStyle;
+      document.getElementById('partnerCamera').className = filterStyle;
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('c' + i).className = filterStyle;
+      }
+    }
+
+    function gantiTemplate() {
+      const templatePilihan = document.getElementById('templateSelect').value;
+      const board = document.getElementById('stripCetak');
+      board.className = 'photobox-strip ' + templatePilihan; // Ganti class template
+    }
+
+    function mulaiSesiCetak() {
+      urutan = 1;
+      let countdown = 3;
+      let intervalTimer = setInterval(() => {
+        document.getElementById('btnCapture').innerText = `Jepret dalam ${countdown}...`;
+        if (countdown <= 0) {
+          ambilGambarKeCanvas(urutan);
+          urutan++;
+          countdown = 4;
+        }
+        if (urutan > 4) {
+          clearInterval(intervalTimer);
+          document.getElementById('btnCapture').innerText = "📸 CAPTURE LAGI";
+          alert("Selesai! 4 Foto estetik LDR kamu telah terisi ✨");
+        }
+        countdown--;
+      }, 1000);
+    }
+
+    function ambilGambarKeCanvas(slot) {
+      const canvas = document.getElementById('c' + slot);
+      const ctx = canvas.getContext('2d');
+      canvas.width = 320;
+      canvas.height = 240;
+      
+      let sumberVideo = (slot === 1 || slot === 3) ? document.getElementById('myCamera') : document.getElementById('partnerCamera');
+      
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(sumberVideo, 0, 0, canvas.width, canvas.height);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+  </script>
+</body>
+</html>
